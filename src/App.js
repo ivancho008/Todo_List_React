@@ -1,59 +1,105 @@
-import { useState } from "react";
-import TodoItem from "./Todoitem";
+import React, { useState } from "react";
+import { FaTrash, FaEdit } from "react-icons/fa";
 
-function App() {
-  const [tareas, setTareas] = useState([]);
-  const [input, setInput] = useState("");
+function TodoList() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
+  const [editingIndex, setEditingIndex] = useState(null); // índice de la tarea en edición
+  const [editingText, setEditingText] = useState(""); // texto que se está editando
 
-  const agregarTarea = () => {
-    if (input.trim()) {
-      setTareas([
-        ...tareas,
-        { id: Date.now(), texto: input.trim(), completada: false }
-      ]);
-      setInput("");
+  const addTask = () => {
+    if (task.trim() !== "") {
+      setTasks([...tasks, task]);
+      setTask("");
     }
   };
 
-  const toggleTarea = (id) => {
-    setTareas(
-      tareas.map((tarea) =>
-        tarea.id === id ? { ...tarea, completada: !tarea.completada } : tarea
-      )
-    );
+  const deleteTask = (index) => {
+    const newTasks = [...tasks];
+    newTasks.splice(index, 1);
+    setTasks(newTasks);
   };
 
-  const eliminarTarea = (id) => {
-    setTareas(tareas.filter((tarea) => tarea.id !== id));
+  const startEditing = (index) => {
+    setEditingIndex(index);
+    setEditingText(tasks[index]);
+  };
+
+  const saveEdit = (index) => {
+    const newTasks = [...tasks];
+    newTasks[index] = editingText;
+    setTasks(newTasks);
+    setEditingIndex(null); // salimos del modo edición
+    setEditingText("");
   };
 
   return (
-    <div className="App" style={{ maxWidth: "500px", margin: "2rem auto" }}>
-      <h1>MI LISTA DE TAREAS REACT</h1>
-
-      <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem" }}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Escribe una tarea..."
-          style={{ flex: 1, padding: "0.5rem" }}
-        />
-        <button onClick={agregarTarea}>Agregar</button>
-      </div>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Lista de Tareas</h1>
+      <input
+        type="text"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+        placeholder="Escribe una tarea..."
+      />
+      <button
+        onClick={addTask}
+        style={{ backgroundColor: "blue", color: "white", marginLeft: "10px" }}
+      >
+        Agregar
+      </button>
 
       <ul style={{ listStyle: "none", padding: 0 }}>
-        {tareas.map((tarea) => (
-          <TodoItem
-            key={tarea.id}
-            tarea={tarea}
-            toggleTarea={toggleTarea}
-            eliminarTarea={eliminarTarea}
-          />
+        {tasks.map((t, index) => (
+          <li key={index} style={{ margin: "10px 0" }}>
+            {editingIndex === index ? (
+              <>
+                <input
+                  type="text"
+                  value={editingText}
+                  onChange={(e) => setEditingText(e.target.value)}
+                />
+                <button
+                  onClick={() => saveEdit(index)}
+                  style={{
+                    backgroundColor: "green",
+                    color: "white",
+                    marginLeft: "10px",
+                  }}
+                >
+                  Guardar
+                </button>
+              </>
+            ) : (
+              <>
+                {t}
+                <button
+                  onClick={() => startEditing(index)}
+                  style={{
+                    marginLeft: "10px",
+                    backgroundColor: "orange",
+                    color: "white",
+                  }}
+                >
+                  <FaEdit />
+                </button>
+                <button
+                  onClick={() => deleteTask(index)}
+                  style={{
+                    marginLeft: "10px",
+                    backgroundColor: "red",
+                    color: "white",
+                  }}
+                >
+                  <FaTrash />
+                </button>
+              </>
+            )}
+          </li>
         ))}
       </ul>
     </div>
   );
 }
 
-export default App;
+export default TodoList;

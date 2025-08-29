@@ -36,3 +36,31 @@
     transform: rotate(360deg);
   }
 }
+/* Botón azul de "Add" */
+.btn-add {
+  background-color: #007bff; /* Azul */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin-left: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: #0056b3; /* Azul más oscuro */
+}
+
+/* Botón con icono de caneca roja */
+.btn-delete {
+  background: none;
+  border: none;
+  color: red;
+  font-size: 18px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  color: darkred;
+}
